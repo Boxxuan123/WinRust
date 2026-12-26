@@ -228,6 +228,8 @@ Hızlı bir fotoğraf görüntüleyicisidir. **Birlikte aç** menüsüne eklenir
 
 ### wintools
 
+**Dosya → Düzenle** (`Ctrl+E`), `videoedit.exe` uygulamasını geçerli konumda açar. Yerel videoyu kırpıp döndürerek bir MP4 kopyası veya PNG karesi kaydedin. Yalnızca düzenleyici `ffmpeg.exe` ve `ffprobe.exe` dosyalarını kendi klasöründe veya `PATH` içindeki tek bir klasörde arar.
+
 WinRust temasına uyan Not Defteri, Hesap Makinesi, Kayıt Defteri Düzenleyicisi, Olay Görüntüleyicisi, Aygıt Yöneticisi, Disk Yönetimi, medya oynatıcı ve açılır bildirimler sunar. Disk Yönetimi yalnızca sistem dışı birimleri biçimlendirir, yeniden boyutlandırır, oluşturur veya siler. Yalnızca kendi bildirimlerini gösterir.
 
 IFEO üzerinden Not Defteri, Hesap Makinesi, regedit, Olay Görüntüleyicisi, Aygıt Yöneticisi, Disk Yönetimi ve Windows Media Player çağrıları bu araçlara yönlendirilir. Kaldırıldığında özgün uygulamalar geri gelir.

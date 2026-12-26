@@ -28,7 +28,8 @@ parts of Windows. Each program is its own exe; none of them links to another. Th
 | `photoview` | `photoview.exe` | Image viewer (WIC). |
 | `rust-settings` | `rust-settings.exe`, `rs-wallpaper.exe` | Settings app. `plugins/rust-settings/AGENTS.md`. `rs-wallpaper.exe` plays video wallpapers behind the desktop icons; the two talk through `%APPDATA%\WinRust\wallpaper.txt` (`common/src/live_wallpaper.rs`). |
 | `rust-shortcuts` | `rust-shortcuts.exe` | Keyboard shortcut settings UI backed by `%APPDATA%\WinRust\shortcuts.txt` (`common/src/shortcuts.rs`). See `docs/agents/shortcuts.md`. |
-| `wintools` | `wintools.exe` | Notepad, calculator, registry editor, event viewer and other small tools. `plugins/wintools/AGENTS.md`. |
+| `wintools` | `wintools.exe`, `videoedit.exe` | The player starts the editor only on Edit (Ctrl+E). Other tools include Notepad, calculator, registry editor, event viewer and other small tools. `plugins/wintools/AGENTS.md`. |
+| (portable build) | `videoplay.exe` | `cargo build -p videoplay -p videoedit` builds both side by side. The separate player uses MFPlay. Only `videoedit.exe` discovers FFmpeg and FFprobe. MP4 export uses libx264 and AAC when audio is enabled. |
 | `debloat`, `purge` | `debloat.exe`, `purge.exe` | Turn off / remove Windows junk. `purge` has no undo. |
 | (no entry) | `oxid-settings.exe` | Settings dock for the glass style, installed with topbar. |
 | (no entry) | `rusty-lyrics.exe` | Synced Spotify lyrics over the bar, installed with topbar, off until the user switches it on. `plugins/rusty-lyrics/README.md`. |

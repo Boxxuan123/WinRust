@@ -204,6 +204,8 @@ Windows 搜索是可选项：在精简过的 Windows 上（例如去掉 Windows 
 <summary><b>wintools</b> · 自带的记事本、计算器、注册表编辑器、事件查看器、设备管理器、磁盘管理、播放器和通知弹窗</summary>
 <br>
 
+选择 **文件 → 编辑**（`Ctrl+E`）才会启动 `videoedit.exe`，从当前播放位置编辑本地视频，剪辑、旋转或裁剪后另存 MP4 副本或 PNG 帧。只有编辑器会在其所在目录或 `PATH` 中的同一目录查找 `ffmpeg.exe` 和 `ffprobe.exe`。播放无需这两个工具。
+
 只能格式化、调整大小和删除非系统卷；只显示自己的通知
 
 **对 Windows 的改动：** 跟随所选的 WinRust 样式。通过 IFEO 替换记事本、计算器、regedit、事件查看器、设备管理器、磁盘管理和 Windows Media Player；卸载后恢复

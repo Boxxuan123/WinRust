@@ -206,6 +206,8 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 <summary><b>wintools</b> · 內建的記事本、計算機、登錄檔編輯器、事件檢視器、裝置管理員、磁碟管理、播放器和通知快顯視窗</summary>
 <br>
 
+選取 **檔案 → 編輯**（`Ctrl+E`）才會啟動 `videoedit.exe`。可從目前的播放位置剪輯、旋轉或裁剪本機影片，另存 MP4 副本或 PNG 影格。只有編輯器會在所在目錄或 `PATH` 中的同一目錄尋找 `ffmpeg.exe` 和 `ffprobe.exe`。
+
 只能格式化、調整大小和刪除非系統磁碟區；只顯示 WinRust 自己的通知
 
 **對 Windows 的變更：** 跟隨所選的 WinRust 樣式。透過 IFEO 替換記事本、計算機、regedit、事件檢視器、裝置管理員、磁碟管理和 Windows Media Player；解除安裝後還原

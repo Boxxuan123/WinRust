@@ -204,6 +204,8 @@ Gestionnaire de fichiers à onglets, Corbeille du bureau, WSL et OneDrive dans l
 <summary><b>wintools</b> · Bloc-notes, calculatrice, éditeur du Registre, Observateur d’événements, Gestionnaire de périphériques, Gestion des disques, lecteur multimédia et notifications propres</summary>
 <br>
 
+**Fichier → Modifier** (`Ctrl+E`) lance `videoedit.exe` à la position de lecture. Coupez, faites pivoter ou recadrez une vidéo locale et enregistrez une copie MP4 ou une image PNG. Seul l’éditeur cherche `ffmpeg.exe` et `ffprobe.exe` à côté de lui ou dans un même dossier du `PATH`.
+
 Gestion des disques ne formate, redimensionne, crée ou supprime que les volumes non système ; les notifications n’affichent que les siennes.
 
 **Ce que cela change dans Windows :** Suit le style WinRust choisi. Remplace Bloc-notes, Calculatrice, regedit, Observateur d’événements, Gestionnaire de périphériques, Gestion des disques et Lecteur Windows Media via IFEO ; la désinstallation les restaure.

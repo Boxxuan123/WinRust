@@ -168,6 +168,10 @@ pub(super) fn state(p: &IMFPMediaPlayer) -> MFP_MEDIAPLAYER_STATE {
     unsafe { p.GetState() }.unwrap_or(MFP_MEDIAPLAYER_STATE_EMPTY)
 }
 
+pub(super) fn pause(h: HWND) {
+    if PLAYING.get() { toggle(h); }
+}
+
 pub(super) fn toggle(h: HWND) {
     if let Some(p) = player() {
         // the button follows the click at once; MFPlay changes state a little later and `tick` catches up

@@ -54,6 +54,21 @@ fn copy_place(src: &Path, dst: &Path) -> Result<(), String> {
 }
 
 #[test]
+fn add_videoedit_only_next_to_an_installed_wintools() {
+    let dir = temp_root("videoedit");
+    let editor = dir.join("videoedit.exe");
+    let check = || needs_update("videoedit.exe", &editor, &sha256_hex(b"new")).unwrap();
+    assert!(!check());
+    fs::write(dir.join("wintools.exe"), b"host").unwrap();
+    assert!(check());
+    fs::write(&editor, b"new").unwrap();
+    assert!(!check());
+    fs::write(&editor, b"old").unwrap();
+    assert!(check());
+    fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
 fn swaps_outdated_exe_installs_companion_and_records_version() {
     let root = temp_root("ok");
     let (work, home, bar) = (root.join("work"), root.join("home"), root.join("topbar"));

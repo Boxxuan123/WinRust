@@ -220,6 +220,7 @@ pub(super) unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPA
             4 => step(h, -1),
             5 => toggle(h),
             6 => step(h, 1),
+            15 => super::editor::launch(h, player().map_or(POS.get(), |p| super::media::position_and_duration(&p).0)),
             20 => save_list(h),
             21 => fullscreen(h, FULL.get().is_none()),
             22 => {

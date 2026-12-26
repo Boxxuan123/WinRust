@@ -204,6 +204,8 @@ Lixeira, WSL e OneDrive no painel esquerdo; Abrir no Terminal / VS Code; opciona
 <summary><b>wintools</b> · Bloco de Notas, Calculadora, Editor do Registro, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco, player e avisos próprios</summary>
 <br>
 
+**Arquivo → Editar** (`Ctrl+E`) abre o `videoedit.exe` na posição atual. Corte, gire ou recorte o vídeo local e salve uma cópia MP4 ou um quadro PNG. Só o editor procura `ffmpeg.exe` e `ffprobe.exe` ao lado dele ou em uma mesma pasta do `PATH`.
+
 Só formata, redimensiona e exclui volumes que não são do sistema; só mostra os próprios avisos
 
 **O que muda no Windows:** Seguem o estilo WinRust escolhido. Substitui Bloco de Notas, Calculadora, regedit, Visualizador de Eventos, Gerenciador de Dispositivos, Gerenciamento de Disco e Windows Media Player via IFEO; desinstalar restaura

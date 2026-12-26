@@ -2,6 +2,20 @@
 use std::{fs, path::Path, thread, time::Duration};
 use winrust_common::tf;
 
+/// Probe a companion before changing its host. Windows denies write access to an executing image.
+/// Opening without create or truncate leaves both old installs and absent files untouched.
+pub(crate) fn require_idle(exe: &Path) -> Result<(), String> {
+    match fs::OpenOptions::new().write(true).open(exe) {
+        Ok(_) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(tf!("Закройте {} и повторите попытку. {e}", "Close {} and try again. {e}",
+            ar: "أغلق {} وحاول مجددًا. {e}", ja: "{} を閉じて、もう一度お試しください。{e}", pt: "Feche {} e tente novamente. {e}", zh: "请关闭 {} 后重试。{e}",
+            cs: "Zavřete {} a zkuste to znovu. {e}", es: "Cierra {} e inténtalo de nuevo. {e}", de: "Schließen Sie {} und versuchen Sie es erneut. {e}",
+            fr: "Fermez {} et réessayez. {e}", tr: "{} uygulamasını kapatıp tekrar deneyin. {e}", tw: "請關閉 {} 後再試一次。{e}",
+            ko: "{}을(를) 닫고 다시 시도하세요. {e}", uk: "Закрийте {} і повторіть спробу. {e}", exe.display())),
+    }
+}
+
 /// The unpacked exe is still there. An antivirus may delete it between unpacking and copying; the copy would then fail
 /// with "cannot find the file" next to the destination's name, as if the installed program were missing.
 pub(crate) fn staged(src: &Path) -> Result<(), String> {
@@ -36,6 +50,22 @@ mod tests {
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn checking_a_busy_companion_never_creates_or_truncates_it() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let d = dir("companion");
+        let editor = d.join("companion.exe");
+        require_idle(&editor).unwrap();
+        assert!(!editor.exists());
+        fs::write(&editor, b"old").unwrap();
+        let lock = fs::OpenOptions::new().read(true).share_mode(0).open(&editor).unwrap();
+        assert!(require_idle(&editor).unwrap_err().contains("companion.exe"));
+        drop(lock);
+        require_idle(&editor).unwrap();
+        assert_eq!(fs::read(&editor).unwrap(), b"old");
+        let _ = fs::remove_dir_all(&d);
     }
 
     #[test]

@@ -95,6 +95,8 @@ members = [
     "plugins/rust-settings",
     "plugins/rust-shortcuts",
     "plugins/wintools",
+    "plugins/videoplay",
+    "plugins/videoedit",
     "plugins/oxid-settings",
     "tools/winrust-sign",
 ]

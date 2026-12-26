@@ -2,6 +2,8 @@ use super::*;
 use super::super::wintools_links::{self, WT_LINKS};
 use winrust_common::assoc::{WT_REPLACES, WT_TYPES};
 
+const VIDEO_EDITOR: &str = "videoedit.exe";
+
 pub(crate) fn wt_dir() -> PathBuf {
     program_files().join("wintools")
 }
@@ -61,7 +63,7 @@ fn wt_links(remove: bool) {
 
 /// Shortcuts, then Windows' own programs are redirected to ours.
 pub(crate) fn wt_install() -> Result<(), String> {
-    tool_install("wintools.exe", &wt_dir(), None)?;
+    tool_install_with("wintools.exe", &wt_dir(), None, &[VIDEO_EDITOR])?;
     wt_links(false);
     soft("Open with", wt_open_with());
     wt_redirect()
@@ -106,7 +108,10 @@ fn wt_open_without() {
 }
 
 pub(crate) fn wt_uninstall() -> Result<(), String> {
+    let editor = wt_dir().join(VIDEO_EDITOR);
+    require_idle(&editor)?;
     wt_restore()?; // first: with the exe gone, Notepad and the rest would not start at all
+    retry(|| fs::remove_file(&editor)).map_err(|e| format!("{}: {e}", editor.display()))?;
     wt_links(true);
     wt_open_without();
     tool_remove("wintools.exe", &wt_dir(), None);

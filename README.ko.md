@@ -208,6 +208,8 @@ topbar는 필요하지 않습니다.
 <summary><b>wintools</b> · 자체 메모장, 계산기, 레지스트리 편집기, 이벤트 뷰어, 장치 관리자, 디스크 관리, 플레이어, 알림 팝업</summary>
 <br>
 
+**파일 → 편집**(`Ctrl+E`)을 선택할 때만 현재 재생 위치에서 `videoedit.exe`가 열립니다. 로컬 동영상을 자르거나 회전해 MP4 사본 또는 PNG 프레임을 저장할 수 있습니다. 편집기만 실행 폴더 또는 `PATH`의 한 폴더에서 `ffmpeg.exe`와 `ffprobe.exe`를 찾습니다.
+
 포맷, 크기 조정, 삭제는 시스템이 아닌 볼륨만 가능하며 알림은 자체 알림만
 
 **Windows에서 바뀌는 것:** 선택한 WinRust 스타일을 따름. 메모장, 계산기, regedit, 이벤트 뷰어, 장치 관리자, 디스크 관리, Windows Media Player를 IFEO로 대체하며 제거하면 복원

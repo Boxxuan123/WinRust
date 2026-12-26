@@ -122,6 +122,10 @@ fn refresh_current() {
     }));
 }
 
+pub(super) fn current_file() -> Option<PathBuf> {
+    FILE.with_borrow(Clone::clone)
+}
+
 pub(super) fn set_current(path: PathBuf) {
     FILE.set(Some(path));
     refresh_current();

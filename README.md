@@ -208,6 +208,8 @@ Recycle Bin, WSL and OneDrive in the left pane; Open in Terminal / VS Code; opti
 <summary><b>wintools</b> · Own Notepad, Calculator, Registry Editor, Event Viewer, Device Manager, Disk Management, media player and notification popups</summary>
 <br>
 
+**File → Edit** (`Ctrl+E`) starts `videoedit.exe` at the current video position. Trim, rotate or crop a local clip and save an MP4 copy or a PNG frame. Only the editor looks for `ffmpeg.exe` and `ffprobe.exe` together beside it or in one folder on `PATH`. Playback needs neither tool.
+
 Disk Management formats, resizes, creates and deletes only non-system volumes; notifications show only its own
 
 **What it changes in Windows:** Follow the chosen WinRust style. Replaces Notepad, Calculator, regedit, Event Viewer, Device Manager, Disk Management and Windows Media Player through IFEO; uninstall brings them back
