@@ -6,12 +6,13 @@
 // Moving the mouse shows buttons for previous, rotate and next. A right click opens a menu; Ctrl+C copies the picture.
 // Files use Rust Explorer's natural filename key. Only the shown picture is decoded (no neighbour preloading).
 // Shown smaller than it is, the picture is scaled by WIC's high-quality filter, once per picture and size.
-// An animated GIF plays, over and over.
+// Edit (Ctrl+E) starts photoedit.exe on demand. An animated GIF plays, over and over.
 mod album;
 mod anim;
 mod buttons;
 mod cache;
 mod decode;
+mod edit;
 mod frame;
 mod full;
 mod menu;
@@ -49,6 +50,7 @@ pub(crate) struct App {
     pub(crate) idx: usize,
     pub(crate) img: Option<Arc<decode::Img>>,
     pub(crate) note: String,
+    pub(crate) edit: edit::Entry,
     pub(crate) turns: u8, // quarter turns to the right since it was opened, for the next frames of an animation
     pub(crate) zoom: Option<f64>, // None = fit
     pub(crate) off: (f64, f64),
@@ -75,15 +77,7 @@ pub(crate) fn is_pic(p: &Path) -> bool {
 pub(crate) fn open(hwnd: HWND, path: &Path) {
     // a bare name from a command line: it has no folder to list, and the Recycle Bin takes full paths only
     let path = &std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
-    let folder = path.is_dir(); // dropped, or given on the command line: its first picture is shown
-    let Some(dir) = (if folder { Some(path.as_path()) } else { path.parent() }) else { return };
-    let mut files = album::sorted(std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| is_pic(p)));
-    let idx = album::index_of(&files, path.as_os_str()).unwrap_or_else(|| {
-        if !folder {
-            files.insert(0, path.to_path_buf());
-        }
-        0
-    });
+    let Some((files, idx)) = album::listing(path) else { return };
     APP.with_borrow_mut(|a| {
         (a.files, a.idx) = (files, idx);
         if a.files.is_empty() {

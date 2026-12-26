@@ -1,4 +1,4 @@
-//! wiztree, photoview, rust-settings, debloat, purge: small stand-alone tools, one exe each in its own Program Files folder.
+//! wiztree, photoview, rust-settings, debloat, purge: small stand-alone tools, each in its own Program Files folder.
 use crate::*;
 
 mod apps;
@@ -7,7 +7,7 @@ mod wintools;
 pub(crate) use apps::*;
 pub(crate) use wintools::{wt_dir, wt_install, wt_uninstall};
 
-// ---------- wiztree, photoview, debloat: small stand-alone tools, one exe each in its own Program Files folder ----------
+// ---------- wiztree, photoview, debloat: small stand-alone tools, each in its own Program Files folder ----------
 
 /// WinRust Disk's own folder. It used to be Program Files\wiztree, which on a case-blind file system is the folder of the
 /// real WizTree: installing overwrote its WizTree.exe, the updater kept doing so, and removing deleted the folder (#410).
@@ -88,10 +88,22 @@ pub(crate) fn db_dir() -> PathBuf {
 
 /// Copies `exe` out of the payload into `dir` (an update: the running copy is killed first) and adds the Start Menu shortcut `lnk`.
 pub(crate) fn tool_install(exe: &str, dir: &Path, lnk: Option<&str>) -> Result<(), String> {
-    with_payload(&[exe], |d| {
+    tool_install_with(exe, dir, lnk, &[])
+}
+
+/// An editor can have unsaved work. Copy companions before stopping the host, never kill them.
+fn tool_install_with(exe: &str, dir: &Path, lnk: Option<&str>, companions: &[&str]) -> Result<(), String> {
+    let mut names = vec![exe];
+    names.extend_from_slice(companions);
+    with_payload(&names, |d| {
         let dst = dir.join(exe);
-        i18n::proc::kill_exe(&dst);
+        staged(&d.join(exe))?;
         fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        for &name in companions {
+            require_idle(&dir.join(name))?;
+            put(&d.join(name), &dir.join(name))?;
+        }
+        i18n::proc::kill_exe(&dst);
         put(&d.join(exe), &dst)?;
         if let Some(n) = lnk {
             soft(&tf!("ярлык «{n}» в меню Пуск не создан, поиск его не увидит", "Start menu shortcut '{n}' was not created, search will not find it", ar: "لم يُنشأ اختصار قائمة ابدأ '{n}'، فلن يجده البحث", ja: "スタート メニューのショートカット '{n}' を作成できませんでした。検索で見つかりません", pt: "O atalho '{n}' do menu Iniciar não foi criado; a pesquisa não o encontrará", zh: "开始菜单快捷方式「{n}」未创建，搜索将找不到它", es: "no se creó el acceso directo «{n}» del menú Inicio; la búsqueda no lo encontrará", de: "Die Startmenü-Verknüpfung „{n}“ wurde nicht erstellt, die Suche findet sie nicht", fr: "le raccourci « {n} » du menu Démarrer n’a pas été créé ; il ne sera pas trouvé par la recherche", tr: "Başlat menüsünde '{n}' kısayolu oluşturulamadı; aramada görünmeyecek", tw: "未建立「開始」功能表捷徑「{n}」，搜尋將找不到它", uk: "ярлик «{n}» у меню «Пуск» не створено, пошук його не побачить"), shortcut(&start_lnk(n), &dst, ""));

@@ -196,6 +196,8 @@ Lixeira, WSL e OneDrive no painel esquerdo; Abrir no Terminal / VS Code; opciona
 <summary><b>photoview</b> · Um visualizador de fotos rápido</summary>
 <br>
 
+Apenas **Editar imagem** ou `Ctrl+E` inicia o `photoedit.exe`. Recorte, gire, espelhe ou ajuste as cores e salve uma cópia estática em PNG ou JPEG.
+
 **O que muda no Windows:** Adiciona-o a "Abrir com" (ele não vira o padrão)
 
 </details>

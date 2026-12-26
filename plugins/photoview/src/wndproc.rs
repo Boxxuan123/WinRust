@@ -1,6 +1,6 @@
 use crate::{
     APP, DECODING, GEN, SCALE_GEN, TIMER_HQ, WM_IMG, WM_SCALED, start_decode,
-    anim, buttons, cache, decode, frame, full, go, menu, open, title, view, wide, zoom_by,
+    anim, buttons, edit, cache, decode, frame, full, go, menu, open, title, view, wide, zoom_by,
 };
 use crate::render::{cancel_hq, paint, spawn_hq_scale, wanted_scale, wheel_zoom_factor};
 use std::{
@@ -33,6 +33,7 @@ pub(crate) fn run(hwnd: HWND, act: KeyAction) {
         KeyAction::First => go(hwnd, |_, _| 0),
         KeyAction::Last => go(hwnd, |_, n| n.saturating_sub(1)),
         KeyAction::Delete => menu::delete_current(hwnd),
+        KeyAction::Edit => edit::launch(hwnd),
         KeyAction::Copy => menu::copy(hwnd),
         KeyAction::Reveal => menu::reveal(),
         KeyAction::Zoom(closer) => {
@@ -97,14 +98,9 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
                 frame::refresh(hwnd);
                 result
             }
-            WM_PAINT => {
-                paint(hwnd);
-                0
-            }
-            WM_CONTEXTMENU => {
-                menu::open(hwnd, lp);
-                0
-            }
+            edit::WM_EDITOR_READY | edit::WM_EDITOR_CLOSING | edit::WM_EDITOR_EXIT => edit::message(hwnd, msg, wp, lp),
+            WM_PAINT => { paint(hwnd); 0 }
+            WM_CONTEXTMENU => { menu::open(hwnd, lp); 0 }
             WM_ERASEBKGND => 1,
             WM_SIZE => {
                 InvalidateRect(hwnd, null(), 0);
@@ -255,7 +251,7 @@ pub(crate) unsafe extern "system" fn proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: 
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum KeyAction { Close, Next, Prev, First, Last, Delete, Copy, Reveal, ActualSize, Fit, Rotate(bool), Zoom(bool), FullScreen }
+pub(crate) enum KeyAction { Close, Next, Prev, First, Last, Delete, Edit, Copy, Reveal, ActualSize, Fit, Rotate(bool), Zoom(bool), FullScreen }
 
 /// Maps a key press in PhotoView to its action, keeping navigation alternatives free from other tools' shortcuts.
 pub(crate) fn photo_key_action(table: &winrust_common::shortcuts::Table, vk: u32, mods: u32) -> Option<KeyAction> {
@@ -266,6 +262,7 @@ pub(crate) fn photo_key_action(table: &winrust_common::shortcuts::Table, vk: u32
     if is(Action::PhotoPrev) { return Some(KeyAction::Prev); }
     if is(Action::PhotoFirst) { return Some(KeyAction::First); }
     if is(Action::PhotoLast) { return Some(KeyAction::Last); }
+    if is(Action::PhotoEdit) { return Some(KeyAction::Edit); }
     if is(Action::PhotoDelete) { return Some(KeyAction::Delete); }
     if is(Action::PhotoActualSize) { return Some(KeyAction::ActualSize); }
     if is(Action::PhotoFit) { return Some(KeyAction::Fit); }
@@ -292,8 +289,8 @@ pub(crate) fn photo_key_action(table: &winrust_common::shortcuts::Table, vk: u32
     (mods == MOD_CONTROL && vk == b'C' as u32 && !taken(mods, vk)).then_some(KeyAction::Copy)
 }
 
-/// Skips Windows key auto-repeat (bit 30 of `lParam`) for full-bitmap rotations, keeping repeat for navigation and zoom.
-pub(crate) const fn allow_key_event(act: KeyAction, lp: LPARAM) -> bool { !((lp & (1 << 30)) != 0 && matches!(act, KeyAction::Rotate(_))) }
+/// Skips Windows key auto-repeat (bit 30 of `lParam`) for editing and full-bitmap rotations, keeping repeat for navigation and zoom.
+pub(crate) const fn allow_key_event(act: KeyAction, lp: LPARAM) -> bool { !((lp & (1 << 30)) != 0 && matches!(act, KeyAction::Rotate(_) | KeyAction::Edit)) }
 
 #[cfg(test)]
 mod tests {

@@ -1,6 +1,19 @@
 use std::{ffi::OsStr, os::windows::ffi::OsStrExt, path::PathBuf};
 use winrust_common::files::name_key;
 
+pub(super) fn listing(path: &std::path::Path) -> Option<(Vec<PathBuf>, usize)> {
+    let folder = path.is_dir(); // dropped, or given on the command line: its first picture is shown
+    let dir = if folder { path } else { path.parent()? };
+    let mut files = sorted(std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| crate::is_pic(p)));
+    let idx = index_of(&files, path.as_os_str()).unwrap_or_else(|| {
+        if !folder {
+            files.insert(0, path.to_path_buf());
+        }
+        0
+    });
+    Some((files, idx))
+}
+
 pub(super) fn sorted(files: impl Iterator<Item = PathBuf>) -> Vec<PathBuf> {
     let mut keyed: Vec<_> = files.map(|p| (p.file_name().map(|n| name_key(&n.to_string_lossy())), p)).collect();
     // Compare exact filename UTF-16 only when the Windows keys tie.

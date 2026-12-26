@@ -239,3 +239,18 @@ fn plugin_staleness_compares_installed_files_with_the_installer_payload() {
     assert!(!manifest::marker_outdated("v0.8.9", "v0.8.9"));
     let _ = fs::remove_dir_all(&root);
 }
+
+#[test]
+fn add_photoedit_only_next_to_an_installed_photoview() {
+    let dir = temp_root("photoedit");
+    let editor = dir.join("photoedit.exe");
+    let check = || needs_update("photoedit.exe", &editor, &sha256_hex(b"new")).unwrap();
+    assert!(!check());
+    fs::write(dir.join("photoview.exe"), b"host").unwrap();
+    assert!(check());
+    fs::write(&editor, b"new").unwrap();
+    assert!(!check());
+    fs::write(&editor, b"old").unwrap();
+    assert!(check());
+    fs::remove_dir_all(dir).unwrap();
+}

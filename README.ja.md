@@ -198,6 +198,8 @@ topbar は不要。
 <summary><b>photoview</b> · 高速なフォト ビューアー</summary>
 <br>
 
+**画像を編集** または `Ctrl+E` を選んだときだけ `photoedit.exe` が起動します。切り抜き、回転、反転、色調整の結果を PNG または JPEG の静止画として別名で保存できます。
+
 **Windows への変更:** 「プログラムから開く」に追加します (既定にはなりません)
 
 </details>

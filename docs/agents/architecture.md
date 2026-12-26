@@ -25,7 +25,7 @@ parts of Windows. Each program is its own exe; none of them links to another. Th
 | `rust-explorer` | `rust-explorer.exe`, `rs-shell.exe` | File manager, desktop and shell replacement. `plugins/rust-explorer/AGENTS.md`. |
 | `rust-explorer-app` | `rust-explorer.exe` | The same file manager without replacing Explorer. |
 | `wiztree` | `wiztree.exe` | Disk usage treemap from the NTFS MFT, or a directory walk on ReFS and other file systems (`common::mft`). |
-| `photoview` | `photoview.exe` | Image viewer (WIC). |
+| `photoview` | `photoview.exe`, `photoedit.exe` | The WIC viewer passes the original path and current rotation to a separate process only on Edit (Ctrl+E). Saving creates a still PNG or JPEG copy. |
 | `rust-settings` | `rust-settings.exe`, `rs-wallpaper.exe` | Settings app. `plugins/rust-settings/AGENTS.md`. `rs-wallpaper.exe` plays video wallpapers behind the desktop icons; the two talk through `%APPDATA%\WinRust\wallpaper.txt` (`common/src/live_wallpaper.rs`). |
 | `rust-shortcuts` | `rust-shortcuts.exe` | Keyboard shortcut settings UI backed by `%APPDATA%\WinRust\shortcuts.txt` (`common/src/shortcuts.rs`). See `docs/agents/shortcuts.md`. |
 | `wintools` | `wintools.exe` | Notepad, calculator, registry editor, event viewer and other small tools. `plugins/wintools/AGENTS.md`. |

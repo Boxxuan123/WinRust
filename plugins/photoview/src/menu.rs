@@ -66,6 +66,7 @@ pub(crate) fn open(hwnd: HWND, lp: LPARAM) {
     };
     // None: a line between two groups; `false`: greyed without a picture
     let items = [
+        Some((KeyAction::Edit, own(Action::PhotoEdit), picture)),
         Some((KeyAction::Copy, copy.to_string(), true)),
         Some((KeyAction::Reveal, folder.to_string(), true)),
         None,

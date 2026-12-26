@@ -2092,6 +2092,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "photoedit"
+version = "0.1.0"
+dependencies = [
+ "embed-resource",
+ "windows 0.62.2",
+ "windows-sys 0.61.2",
+ "winrust-common",
+]
+
+[[package]]
 name = "photoview"
 version = "0.1.0"
 dependencies = [

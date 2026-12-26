@@ -200,6 +200,8 @@ Recycle Bin, WSL and OneDrive in the left pane; Open in Terminal / VS Code; opti
 <summary><b>photoview</b> · A fast photo viewer</summary>
 <br>
 
+Choose **Edit picture** or press `Ctrl+E` to crop, rotate, flip or adjust a photo and save a new PNG or JPEG. Only that action starts `photoedit.exe`. Animated images export as a still.
+
 **What it changes in Windows:** Adds it to "Open with" (it does not become the default)
 
 </details>

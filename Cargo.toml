@@ -88,6 +88,7 @@ members = [
     "plugins/rs-wallpaper",
     "plugins/wiztree",
     "plugins/photoview",
+    "plugins/photoedit",
     "plugins/view-bar-spotify",
     "plugins/rusty-lyrics",
     "plugins/debloat",

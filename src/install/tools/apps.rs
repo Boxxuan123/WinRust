@@ -80,9 +80,11 @@ pub(crate) fn wz_uninstall() -> Result<(), String> {
     Ok(())
 }
 
+const PHOTO_EDITOR: &str = "photoedit.exe";
+
 /// "Open with" entry and a Default apps entry; the default itself stays the user's choice (Windows does not allow setting it from code).
 pub(crate) fn pv_install() -> Result<(), String> {
-    tool_install("photoview.exe", &pv_dir(), Some("Photo viewer"))?;
+    tool_install_with("photoview.exe", &pv_dir(), Some("Photo viewer"), &[PHOTO_EDITOR])?;
     let exe = pv_dir().join("photoview.exe").display().to_string().replace('\\', r"\\");
     let mut reg = format!(
         "Windows Registry Editor Version 5.00\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\{PV_PROG}]\r\n@=\"Picture\"\r\n\r\n[HKEY_LOCAL_MACHINE\\SOFTWARE\\Classes\\{PV_PROG}\\shell\\open\\command]\r\n@=\"\\\"{exe}\\\" \\\"%1\\\"\"\r\n\r\n\
@@ -104,6 +106,9 @@ pub(crate) fn pv_install() -> Result<(), String> {
 }
 
 pub(crate) fn pv_uninstall() -> Result<(), String> {
+    let editor = pv_dir().join(PHOTO_EDITOR);
+    require_idle(&editor)?;
+    retry(|| fs::remove_file(&editor)).map_err(|e| format!("{}: {e}", editor.display()))?;
     for e in PV_EXTS {
         let _ = run("reg", &["delete", &format!(r"HKLM\SOFTWARE\Classes\.{e}\OpenWithProgids"), "/v", PV_PROG, "/f"]);
     }

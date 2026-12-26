@@ -196,6 +196,8 @@ Windows 搜索是可选项：在精简过的 Windows 上（例如去掉 Windows 
 <summary><b>photoview</b> · 一个很快的图片查看器</summary>
 <br>
 
+**编辑图片**或按 `Ctrl+E` 才会启动 `photoedit.exe`。可裁剪、旋转、翻转或调色，另存为 PNG 或 JPEG 静态副本。只看图时不会调用编辑器。
+
 **对 Windows 的改动：** 把它加到「打开方式」里（不会成为默认程序）
 
 </details>

@@ -196,6 +196,8 @@ Gestionnaire de fichiers à onglets, Corbeille du bureau, WSL et OneDrive dans l
 <summary><b>photoview</b> · Visionneuse photo rapide</summary>
 <br>
 
+Seul **Modifier l’image** ou `Ctrl+E` lance `photoedit.exe`. Recadrez, faites pivoter, retournez ou ajustez l’image, puis enregistrez une copie fixe en PNG ou JPEG.
+
 **Ce que cela change dans Windows :** Ajouté à « Ouvrir avec » (ne devient pas l’application par défaut).
 
 </details>

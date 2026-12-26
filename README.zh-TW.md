@@ -198,6 +198,8 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 <summary><b>photoview</b> · 快速相片檢視器</summary>
 <br>
 
+只有選擇**編輯相片**或按下 `Ctrl+E` 才會啟動 `photoedit.exe`。可裁剪、旋轉、翻轉或調色，另存為 PNG 或 JPEG 靜態副本。
+
 **對 Windows 的變更：** 把它加到「開啟方式」裡（不會成為預設程式）
 
 </details>

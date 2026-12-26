@@ -224,6 +224,8 @@ Disk kullanımını harita üzerinde gösterir. Başlat’ta **WinRust Disk** ad
 
 ### photoview
 
+`photoedit.exe` yalnızca **Görseli düzenle** veya `Ctrl+E` ile açılır. Kırpma, döndürme, yansıtma ve renk ayarları ayrı bir PNG veya JPEG görüntüsü olarak kaydedilir.
+
 Hızlı bir fotoğraf görüntüleyicisidir. **Birlikte aç** menüsüne eklenir. Varsayılan görüntüleyici değişmez.
 
 ### wintools

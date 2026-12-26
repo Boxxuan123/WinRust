@@ -200,6 +200,8 @@ topbar는 필요하지 않습니다.
 <summary><b>photoview</b> · 빠른 사진 뷰어입니다</summary>
 <br>
 
+**이미지 편집** 또는 `Ctrl+E`를 선택할 때만 `photoedit.exe`가 실행됩니다. 자르기, 회전, 뒤집기 및 색상 조정 후 PNG 또는 JPEG 정지 이미지 사본으로 저장합니다.
+
 **Windows에서 바뀌는 것:** "연결 프로그램" 목록에 추가되지만 기본 앱으로 바꾸지는 않습니다.
 
 </details>

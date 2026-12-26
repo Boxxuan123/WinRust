@@ -90,7 +90,7 @@ impl Tool {
 }
 
 macro_rules! actions {
-    ($( $v:ident, $id:literal, $tool:ident, $global:literal, ($m:expr, $k:expr), ($ru:literal, $en:literal, $ja:literal, $pt:literal, $zh:literal, $tw:literal, $uk:literal, $es:literal, $fr:literal, $de:literal, $tr:literal, $ar:literal); )*) => {
+    ($( $v:ident, $id:literal, $tool:ident, $global:literal, ($m:expr, $k:expr), ($ru:literal, $en:literal, $ja:literal, $pt:literal, $zh:literal, $tw:literal, $uk:literal, $es:literal, $fr:literal, $de:literal, $tr:literal, $ar:literal $(, $lang:ident: $translation:literal)*); )*) => {
         #[derive(Clone, Copy, PartialEq, Eq, Debug)]
         #[repr(usize)]
         pub enum Action { $($v),* }
@@ -101,7 +101,7 @@ macro_rules! actions {
             /// A system-wide hotkey (else it works in the program's window only).
             pub fn global(self) -> bool { match self { $(Action::$v => $global),* } }
             pub fn default(self) -> Shortcut { match self { $(Action::$v => sc($m, $k)),* } }
-            pub fn label(self) -> &'static str { match self { $(Action::$v => t!($ru, $en, ja: $ja, pt: $pt, zh: $zh, es: $es, tw: $tw, uk: $uk, fr: $fr, de: $de, tr: $tr, ar: $ar)),* } }
+            pub fn label(self) -> &'static str { match self { $(Action::$v => t!($ru, $en, ja: $ja, pt: $pt, zh: $zh, es: $es, tw: $tw, uk: $uk, fr: $fr, de: $de, tr: $tr, ar: $ar $(, $lang: $translation)*)),* } }
         }
     };
 }
@@ -191,6 +191,10 @@ actions! {
     PhotoRotateCw, "photoview.rotate_cw", PhotoView, false, (0, 0x52), ("Повернуть по часовой", "Rotate clockwise", "右に回転", "Girar no sentido horário", "顺时针旋转", "順時針旋轉", "Повернути за годинниковою", "Girar a la derecha", "Pivoter vers la droite", "Nach rechts drehen", "Sağa döndür", "التدوير باتجاه عقارب الساعة");
     PhotoRotateCcw, "photoview.rotate_ccw", PhotoView, false, (S, 0x52), ("Повернуть против часовой", "Rotate counter-clockwise", "左に回転", "Girar no sentido anti-horário", "逆时针旋转", "逆時針旋轉", "Повернути проти годинникової", "Girar a la izquierda", "Pivoter vers la gauche", "Nach links drehen", "Sola döndür", "التدوير عكس اتجاه عقارب الساعة");
     PhotoDelete, "photoview.delete", PhotoView, false, (0, 0x2E), ("Удалить фото", "Delete the picture", "画像を削除", "Excluir foto", "删除图片", "刪除相片", "Видалити фото", "Eliminar la imagen", "Supprimer l’image", "Bild löschen", "Resmi sil", "حذف الصورة");
+    PhotoEdit, "photoview.edit", PhotoView, false, (C, 0x45), ("Открыть редактор", "Edit picture", "画像を編集", "Editar imagem", "编辑图片", "編輯相片", "Редагувати фото", "Editar imagen", "Modifier l’image", "Bild bearbeiten", "Görseli düzenle", "تحرير الصورة", cs: "Upravit obrázek", ko: "이미지 편집");
+    PhotoUndo, "photoview.undo", PhotoView, false, (C, 0x5A), ("Отменить правку", "Undo edit", "元に戻す", "Desfazer edição", "撤销编辑", "復原編輯", "Скасувати зміну", "Deshacer edición", "Annuler la modification", "Bearbeitung rückgängig machen", "Düzenlemeyi geri al", "التراجع عن التعديل", cs: "Vrátit úpravu", ko: "편집 실행 취소");
+    PhotoRedo, "photoview.redo", PhotoView, false, (C, 0x59), ("Повторить правку", "Redo edit", "やり直す", "Refazer edição", "重做编辑", "重做編輯", "Повторити зміну", "Rehacer edición", "Rétablir la modification", "Bearbeitung wiederholen", "Düzenlemeyi yinele", "إعادة التعديل", cs: "Opakovat úpravu", ko: "편집 다시 실행");
+    PhotoSaveCopy, "photoview.save_copy", PhotoView, false, (C, 0x53), ("Сохранить копию", "Save a copy", "コピーを保存", "Salvar uma cópia", "保存副本", "儲存副本", "Зберегти копію", "Guardar una copia", "Enregistrer une copie", "Kopie speichern", "Bir kopya kaydet", "حفظ نسخة", cs: "Uložit kopii", ko: "복사본 저장");
     DiskUp, "wiztree.up", WizTree, false, (0, 0x08), ("На уровень вверх", "Up one level", "上の階層へ", "Subir um nível", "返回上级", "移至上一層", "На рівень угору", "Subir un nivel", "Niveau supérieur", "Eine Ebene höher", "Bir düzey yukarı", "الصعود مستوى واحدًا");
     DiskRefresh, "wiztree.refresh", WizTree, false, (0, 0x74), ("Сканировать заново", "Rescan", "再スキャン", "Examinar novamente", "重新扫描", "重新掃描", "Сканувати заново", "Volver a analizar", "Analyser à nouveau", "Erneut scannen", "Yeniden tara", "إعادة الفحص");
     DiskNextDrive, "wiztree.next_drive", WizTree, false, (0, 0x09), ("Следующий диск", "Next drive", "次のドライブ", "Próxima unidade", "下一个驱动器", "下一個磁碟機", "Наступний диск", "Unidad siguiente", "Lecteur suivant", "Nächstes Laufwerk", "Sonraki sürücü", "محرك الأقراص التالي");
